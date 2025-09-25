@@ -1,0 +1,51 @@
+services:
+    laravel-11-architecture:
+        image: image-laravel-11-architecture
+        container_name: container-laravel-11-architecture
+        build:
+            context: .
+            dockerfile: Dockerfile
+        volumes:
+            - ../:/var/www/laravel-11-architecture
+        depends_on:
+            - container-postgres-test-v1
+        ports:
+            - "9000:90"
+        networks:
+            - mynetwork
+
+    container-postgres-test-v1:
+        image: postgres:13
+        container_name: container-postgres
+        restart: always
+        environment:
+            DB_CONNECTION: pgsql
+            DB_HOST: postgres
+            DB_PORT: 5432
+            POSTGRES_USER: admin
+            POSTGRES_PASSWORD: admin
+            POSTGRES_DB: admin
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        ports:
+            - "5432:5432"
+        networks:
+            - mynetwork
+ 
+
+    # redis:
+    #     image: redis:7
+    #     ports:
+    #     - "6379:6379"
+    #     command: ["redis-server", "--appendonly", "yes"]
+    #     volumes:
+    #     - redis-data:/data
+
+
+networks:
+    mynetwork:
+        driver: bridge
+
+volumes:
+    postgres_data:
+    # redis-data:
